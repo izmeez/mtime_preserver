@@ -1,0 +1,6 @@
+# Ignore OS related files.
+# MacOS.
+.DS_Store
+
+# Ignore this file so it can be changed.
+.gitignore
