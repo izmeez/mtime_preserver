@@ -111,6 +111,7 @@ mtimestore.sh -r --root /path/to/project
 ```
 
 Allows the script to operate on a specified directory when working outside a Git repository. The `.mtimes` file is stored at the root of the selected directory tree.
+
 Use `--root .` for the current directory.
 
 The `--root` option is not available with `-s`, because Git determines the repository root for that operation.
@@ -155,7 +156,8 @@ A `pre-commit` hook can update the `.mtimes` file whenever a commit is made:
 
 ```bash
 #!/bin/bash
-mtimestore.sh -s
+mtimestore.sh -s || exit 1
+git add -- .mtimes
 ```
 
 The hook should propagate a nonzero exit status so that a failed `.mtimes` update prevents the commit from proceeding.
@@ -166,8 +168,11 @@ A `post-checkout` hook can restore timestamps after a checkout:
 
 ```bash
 #!/bin/bash
+RESTORE_TIMESTAMPS=true
+[ "$RESTORE_TIMESTAMPS" = "true" ] || exit 0
 mtimestore.sh -r
 ```
+Set `RESTORE_TIMESTAMPS=true` to enable it, or false to disable it.
 
 This also runs during some Git operations that perform checkouts, including rebases. It may therefore be invoked more than once during an operation.
 
