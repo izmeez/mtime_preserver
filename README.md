@@ -4,9 +4,9 @@ This project was inspired by [git-mtime-extension](https://github.com/kareltucek
 
 The essential component of this project is the `mtimestore.sh` script that saves and restores the last modified timestamps of files and directories.
 
-**NOTE: This script can modify file and directory modification timestamps. Use with care and ensure your data is backed up.**
+**NOTE: This script can modify file and directory modification timestamps. Use with care and ensure your data is backed up. This program comes with ABSOLUTELY NO WARRANTY.**
 
-Git preserves file contents and directory structure, but it does not preserve filesystem modification times when checking out a branch or changing revisions. `mtime-preserver` provides a way to retain and restore those timestamps.
+Git preserves file contents and directory structure, but it does not preserve filesystem modification times when checking out a branch or changing revisions. The `mtimestore.sh` script provides a way to retain and restore those timestamps.
 
 The script is also useful outside Git. It can create a chronological record of files in a directory tree, making it easier to organize and review files. It can also restore previously saved timestamps if file operations such as copying or moving have changed them.
 
@@ -103,18 +103,24 @@ Files are restored before directories so that subsequent filesystem changes do n
 
 This is intended for use after Git checkouts and branch changes.
 
-### Specify a root directory: `--root`
+### Specify a root directory: `--root DIR`
 
 ```bash
 mtimestore.sh -a --root /path/to/project
 mtimestore.sh -r --root /path/to/project
 ```
 
-Allows the script to operate on a specified directory when working outside a Git repository. The `.mtimes` file is stored at the root of the selected directory tree.
-
+The `--root DIR` option allows the script to operate on a specified directory
+tree outside a Git repository and the `.mtimes` file is stored in that directory.
+The current directory is not assumed. DIR may be absolute or relative.
 Use `--root .` for the current directory.
 
-The `--root` option is not available with `-s`, because Git determines the repository root for that operation.
+All paths in .mtimes are relative to the root; no absolute root path is stored.
+
+The `--root` option is not available with `-s`, because Git determines the
+repository root for that operation.
+
+The `--root` option cannot be used inside a Git workspace.
 
 ### Debug preview: `--debug`
 
@@ -134,7 +140,7 @@ Use this option to inspect what the script would do before allowing it to make c
 
 ## Git integration
 
-One of the main uses of `mtime-preserver` is to preserve the modified timestamps when working with Git branches.
+One of the main uses of `mtimestore.sh` is to preserve the modified timestamps when working with Git branches.
 
 Git does not retain filesystem modified timestamps as part of its normal checkout process. A checkout can therefore change the modified timestamps of files even when their contents have not changed.
 
@@ -227,6 +233,8 @@ The `-a` option can rebuild the `.mtimes` file without requiring the old file to
 ## Uses outside Git
 
 Although Git integration is a major feature, `mtimestore.sh` is not limited to software projects. Any directory tree where modified timestamps are useful can benefit from a chronological `.mtimes` file.
+
+It may be useful for collections of document files, digital photographs, or media files.
 
 ### Organizing audio recordings and takes
 
